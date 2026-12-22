@@ -19,9 +19,12 @@ def plot_frequency_bands(
     background_bands: list[tuple[float, float]],
     *,
     n_files: int,
-    xlim: tuple[float, float] = (-3000, -1500),
+    xlim: tuple[float, float] | None = None,
 ) -> Figure:
-    """Summed frequency profile with the signal and background bands overlaid."""
+    """Summed frequency profile with the signal and background bands overlaid.
+
+    ``xlim`` restricts the frequency axis; by default the whole spectrum is shown.
+    """
     frequency = np.asarray(frequency)
     profile = np.asarray(power).sum(axis=(0, 2))
     fig, ax = plt.subplots(figsize=(11, 5))
@@ -30,7 +33,8 @@ def plot_frequency_bands(
     ax.axvspan(band_signal[0], band_signal[1], color="tomato", alpha=0.25, label=f"excited {band_signal}")
     for j, (lo, hi) in enumerate(background_bands):
         ax.axvspan(lo, hi, color="green", alpha=0.18, label="Background (bg)" if j == 0 else None)
-    ax.set_xlim(*xlim)
+    if xlim is not None:
+        ax.set_xlim(*xlim)
     ax.set(xlabel="Frequency relative to ground state [Hz]", ylabel="Sum power |Z|^2 (all files and times)")
     ax.set_title(f"Summed frequency profile ({n_files} files)")
     ax.legend()
