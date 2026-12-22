@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "RionSiS: single-ion analysis of Schottky data from storage rings"
+version: 1.0.0
+license: GPL-3.0-or-later
+type: software
+message: "If you use this software, please cite it as below."
+abstract: "RionSiS extracts single-ion levels, noise parameters and the summed decay curve from Schottky IQ data of ion storage rings, and prepares the input of RionDS for half-life measurements with the Schottky noise-power add-up technique."
+repository-code: "https://github.com/GSI-Nuclear-Astrophysics/RionSiS"
+authors:
+  - given-names: Carlo
+    family-names: Forconi
+  - given-names: D.
+    family-names: Freire-Fernandez
+  - given-names: M.
+    family-names: Porstendoerfer
+keywords:
+  - nuclear physics
+  - storage rings
+  - Schottky spectroscopy
+  - half-life

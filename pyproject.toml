@@ -6,16 +6,17 @@ build-backend = "hatchling.build"
 name = "rionsis"
 description = "Single-ion level detection, half-life measurement, and Monte Carlo validation for storage-ring Schottky data."
 readme = "README.md"
-# NOTE: no license has been declared anywhere in this repository (no
-# LICENSE file, no prior license metadata). A license classifier/SPDX
-# expression is deliberately not asserted here -- do not guess one; the
-# project owner should add a LICENSE file and set this field explicitly
-# before a PyPI/Zenodo release.
+license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.10"
-authors = [{ name = "DFreireF" }]
+authors = [
+    { name = "M. Porstendoerfer" },
+    { name = "D. Freire-Fernandez" },
+    { name = "Carlo Forconi" },
+]
 keywords = ["nuclear physics", "storage ring", "Schottky", "half-life", "Monte Carlo"]
 classifiers = [
     "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Scientific/Engineering :: Physics",
@@ -37,6 +38,7 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/GSI-Nuclear-Astrophysics/RionSiS"
 Repository = "https://github.com/GSI-Nuclear-Astrophysics/RionSiS"
+RionDS = "https://github.com/GSI-Nuclear-Astrophysics/RionDS"
 
 [tool.hatch.version]
 path = "src/rionsis/_version.py"
